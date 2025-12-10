@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../assets/styles/globals.css">
+  <link rel="stylesheet" href="../assets/styles/movie-list.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="icon" href="../assets/logo/FilmoPicks Small Logo.svg" type="image/svg+xml">
+  <script src="../assets/scripts/movie-data.js" defer></script>
+  <script src="../assets/scripts/globals.js" defer></script>
+  <script src="../assets/scripts/movie-list.js" defer></script>
+  <title>Movie Lists — FilmoPicks: Your Movie TV Show Recommendations</title>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="header">
+        <div class="logo">
+          <a href="../pages/index.html"><img src="..\assets\logo\FilmoPicks Large Logo (Dark).svg" alt="FilmoPicks Logo"
+              class="logo-img"></a>
+        </div>
+        <div class="search-bar">
+          <input type="text" placeholder="Search Something...">
+          <button><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+              class="bi bi-search" viewBox="0 0 16 16">
+              <path
+                d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+            </svg></button>
+        </div>
+        <div class="header-right">
+          <div class="auth-links">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-fill"
+              viewBox="0 0 16 16">
+              <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" />
+            </svg>
+            <a href="#" onclick="alert('Login clicked'); return false;">Login</a>
+            <span class="separator">|</span>
+            <a href="login.html" onclick="alert('Sign Up Clicked'); return false;">Signup</a>
+          </div>
+          <div class="menu-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-list"
+              viewBox="0 0 16 16">
+              <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4
+         a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4
+         a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
+            </svg>
+
+            <ul class="nav-dropdown-menu">
+              <li><a href="../pages/profile.html">Profile</a></li>
+              <li><a href="../pages/profile.html#settings">Settings</a></li>
+              <li class="nav-submenu-parent">
+                Request
+                <ul class="nav-submenu">
+                  <li><a href="../pages/forms/add-movie.html">Add Movie</a></li>
+                  <li><a href="../pages/forms/edit-movie.html">Edit Movie</a></li>
+                  <li><a href="../pages/forms/delete-movie.html">Delete Movie</a></li>
+                </ul>
+              </li>
+              <li><a href="../pages/about.html">About</a></li>
+              <li><a href="../pages/index.html">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="../pages/index.html">Home</a></li>
+        <li><a href="../pages/movie-list.html">TV shows</a></li>
+        <li><a href="../pages/movie-list.html" class="active">Movies</a></li>
+        <li><a href="../pages/index.html#newly-added">Newly Added</a></li>
+        <li><a href="../pages/index.html#trending">Trending</a></li>
+        <li class="dropdown">
+          <a href="../pages/index.html#genre">Genre</a>
+          <div class="dropdown-content genre-dropdown">
+            <strong>TOP GENRES &amp; TAGS</strong>
+            <ul>
+              <li>Action &amp; Adventure</li>
+              <li>Animation</li>
+              <li>Comedy</li>
+              <li>Crime</li>
+              <li>Documentary</li>
+              <li>Drama</li>
+              <li>Family</li>
+              <li>Fantasy</li>
+              <li>Horror</li>
+              <li>LGBTQ</li>
+              <li>Mystery</li>
+              <li>Romance</li>
+              <li>Science Fiction</li>
+              <li>Thriller</li>
+            </ul>
+          </div>
+        </li>
+        <li class="dropdown">
+          <a href="#">Services</a>
+          <div class="dropdown-content">
+            <strong>SERVICES</strong>
+            <ul>
+              <li>Amazon Prime Video</li>
+              <li>Disney+</li>
+              <li>HBO Max</li>
+              <li>Hulu</li>
+              <li>iQiyi</li>
+              <li>Netflix</li>
+              <li>Viki</li>
+              <li>YouTube Movies</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="directory-path">
+      <span><a href="../pages/index.html">Home</a></span> &gt; <span>Movies</span>
+    </div>
+    <section class="controls">
+      <h1 class="page-title">Movie List</h1>
+
+      <div class="right-controls">
+        <div class="left-controls">
+          <label for="sort">Sort by</label>
+          <select id="sort" aria-label="Sort movies">
+            <option value="popularity">Popularity</option>
+            <option value="rating">Rating</option>
+            <option value="latest">Latest</option>
+            <option value="oldest">Oldest</option>
+            <option value="az">A - Z</option>
+            <option value="za">Z - A</option>
+          </select>
+        </div>
+
+        <div class="view-icons">
+          <a href="#grid" title="Grid view" class="icon active"><i class="fas fa-th"></i></a>
+          <a href="#rows" title="Row view" class="icon"><i class="fas fa-list"></i></a>
+          <button class="filter" title="Filter (placeholder)"><i class="fas fa-filter"></i></button>
+        </div>
+      </div>
+    </section>
+
+
+    <div class="grid-view" id="grid">
+      <section class="movie-grid" id="movieGrid" aria-label="Movie posters grid"></section>
+
+      <!-- pagination for grid -->
+      <div class="grid-pagination" id="gridPagination"></div>
+    </div>
+
+    <!-- ROW VIEW -->
+    <section id="rows" class="movie-list" aria-label="Movie list table">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Poster</th>
+              <th>Title</th>
+              <th>Release Date</th>
+              <th>Rating</th>
+              <th>Popularity</th>
+            </tr>
+          </thead>
+          <tbody id="movieTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="pagination" id="tablePagination"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 FilmoPicks: Your Movie-TV Shows Recommendation | About | Privacy </p>
+  </footer>
+</body>
+
+</html>
